@@ -1,27 +1,21 @@
-"""Dia 4, parte dos.
-
-Concatena todas las lineas y aplica el mismo criterio de periodo sobre el
-codigo completo, conservando solo las posiciones donde se conoce el color.
-"""
-
-def periodo_minimo(code):
-    n = len(code)
-    conocidos = [(i, c) for i, c in enumerate(code) if c != '?']
+def periodo_minimo(codigo):
+    largo = len(codigo)
+    conocidos = [(pos, color) for pos, color in enumerate(codigo) if color != '?']
     
-    for p in range(1, n + 1):
+    for periodo in range(1, largo + 1):
         patron = {}
         valido = True
-        for i, c in conocidos:
-            r = i % p
-            if r in patron:
-                if patron[r] != c:
+        for pos, color in conocidos:
+            lugar = pos % periodo
+            if lugar in patron:
+                if patron[lugar] != color:
                     valido = False
                     break
             else:
-                patron[r] = c
+                patron[lugar] = color
         if valido:
-            return p
-    return n
+            return periodo
+    return largo
 
 with open("input.txt") as f:
     barras = "".join(f.read().split())

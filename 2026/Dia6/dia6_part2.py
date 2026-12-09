@@ -1,10 +1,3 @@
-"""Dia 6, parte dos.
-
-Asigna coordenadas relativas al grafo y prueba las ocho transformaciones
-rotacionales/reflejas. Para cada una traslada el resultado hasta coincidir
-con las coordenadas objetivo de las luces 1, 2 y 3.
-"""
-
 from collections import defaultdict, deque
 import math
 
@@ -20,32 +13,34 @@ with open("input.txt") as f:
             grafo[nodo].add(v)
             grafo[v].add(nodo)
 
-n = math.isqrt(len(grafo))
+lado = math.isqrt(len(grafo))
 esquinas = [nodo for nodo, vecinos in grafo.items() if len(vecinos) == 2]
 
 def bfs(inicio):
-    dist = {inicio: 0}
+    """Devuelve cuántos cables separan el inicio de cada luz."""
+    distancias = {inicio: 0}
     cola = deque([inicio])
     while cola:
-        actual = cola.popleft()
-        for vecino in grafo[actual]:
-            if vecino not in dist:
-                dist[vecino] = dist[actual] + 1
+        nodo = cola.popleft()
+        for vecino in grafo[nodo]:
+            if vecino not in distancias:
+                distancias[vecino] = distancias[nodo] + 1
                 cola.append(vecino)
-    return dist
+    return distancias
 
-A = esquinas[0]
-dist_A = bfs(A)
-B = [e for e in esquinas if dist_A[e] == n - 1][0]
-dist_B = bfs(B)
+esquina_a = esquinas[0]
+dist_a = bfs(esquina_a)
+esquina_b = [esquina for esquina in esquinas if dist_a[esquina] == lado - 1][0]
+dist_b = bfs(esquina_b)
 
-pos = {}
-for u in grafo:
-    r = (dist_A[u] + dist_B[u] - (n - 1)) // 2
-    c = (dist_A[u] - dist_B[u] + (n - 1)) // 2
-    pos[u] = (r, c)
+coordenadas = {}
+for nodo in grafo:
+    fila = (dist_a[nodo] + dist_b[nodo] - (lado - 1)) // 2
+    columna = (dist_a[nodo] - dist_b[nodo] + (lado - 1)) // 2
+    coordenadas[nodo] = (fila, columna)
 
 def transformaciones(r, c):
+    """Lista los giros y reflejos posibles de una coordenada."""
     return [
         (r, c), (c, -r), (-r, -c), (-c, r),
         (r, -c), (-c, -r), (-r, c), (c, r)
@@ -58,14 +53,15 @@ objetivos = {
 }
 
 for i in range(8):
-    t1x, t1y = transformaciones(*pos['1'])[i]
-    dx = objetivos['1'][0] - t1x
-    dy = objetivos['1'][1] - t1y
+    x1, y1 = transformaciones(*coordenadas['1'])[i]
+    dx = objetivos['1'][0] - x1
+    dy = objetivos['1'][1] - y1
 
     if all(
-        (transformaciones(*pos[k])[i][0] + dx, transformaciones(*pos[k])[i][1] + dy) == coord
-        for k, coord in objetivos.items()
+        (transformaciones(*coordenadas[nombre])[i][0] + dx,
+         transformaciones(*coordenadas[nombre])[i][1] + dy) == objetivo
+        for nombre, objetivo in objetivos.items()
     ):
-        x, y = transformaciones(*pos['2026'])[i]
+        x, y = transformaciones(*coordenadas['2026'])[i]
         print(f"Coordenadas: {x + dx},{y + dy}")
         break
