@@ -1,9 +1,3 @@
-"""Dia 6, parte uno.
-
-Convierte las conexiones del manual en un grafo no dirigido. Luego usa BFS
-desde las esquinas para localizar el nodo que esta a la misma distancia de todas.
-"""
-
 from collections import defaultdict, deque
 import math
 
@@ -19,27 +13,27 @@ with open("input.txt") as f:
             grafo[nodo].add(v)
             grafo[v].add(nodo)
 
-n = math.isqrt(len(grafo))
-dist_objetivo = n - 1
+lado = math.isqrt(len(grafo))
+distancia_centro = lado - 1
 
 esquinas = [nodo for nodo, vecinos in grafo.items() if len(vecinos) == 2]
 
 def bfs(inicio):
-    dist = {inicio: 0}
+    distancias = {inicio: 0}
     cola = deque([inicio])
     while cola:
-        actual = cola.popleft()
-        for vecino in grafo[actual]:
-            if vecino not in dist:
-                dist[vecino] = dist[actual] + 1
+        nodo = cola.popleft()
+        for vecino in grafo[nodo]:
+            if vecino not in distancias:
+                distancias[vecino] = distancias[nodo] + 1
                 cola.append(vecino)
-    return dist
+    return distancias
 
-distancias_esquinas = [bfs(e) for e in esquinas]
+distancias_esquinas = [bfs(esquina) for esquina in esquinas]
 
 centro = [
     nodo for nodo in grafo
-    if all(d[nodo] == dist_objetivo for d in distancias_esquinas)
+    if all(distancias[nodo] == distancia_centro for distancias in distancias_esquinas)
 ]
 
 print("Centro:", centro)

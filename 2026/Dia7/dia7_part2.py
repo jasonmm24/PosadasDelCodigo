@@ -1,118 +1,141 @@
-"""Dia 7, parte dos.
-
-Propaga primero todas las posiciones conocidas. Si aun faltan valores, construye
-ecuaciones lineales para cada eje y las resuelve mediante eliminacion de Gauss.
-"""
-
 import re
 from fractions import Fraction
 
-conocidos = {}
-reglas_from = []
-reglas_between = []
+posiciones = {}
+reglas_desde = []
+reglas_medio = []
 
 with open("input.txt") as f:
     for linea in f:
         linea = linea.strip()
         if not linea:
             continue
-        if m := re.match(r"^([A-Z]+) is at (-?\d+),(-?\d+)$", linea):
-            conocidos[m.group(1)] = (int(m.group(2)), int(m.group(3)))
-        elif m := re.match(r"^([A-Z]+) is ([+-]?\d+),([+-]?\d+) from ([A-Z]+)$", linea):
-            reglas_from.append((m.group(1), int(m.group(2)), int(m.group(3)), m.group(4)))
-        elif m := re.match(r"^([A-Z]+) is between ([A-Z]+) and ([A-Z]+)$", linea):
-            reglas_between.append((m.group(1), m.group(2), m.group(3)))
+
+        coincidencia = re.match(r"^([A-Z]+) is at (-?\d+),(-?\d+)$", linea)
+        if coincidencia:
+            posiciones[coincidencia.group(1)] = (
+                int(coincidencia.group(2)), int(coincidencia.group(3))
+            )
+            continue
+
+        coincidencia = re.match(
+            r"^([A-Z]+) is ([+-]?\d+),([+-]?\d+) from ([A-Z]+)$", linea
+        )
+        if coincidencia:
+            reglas_desde.append((
+                coincidencia.group(1), int(coincidencia.group(2)),
+                int(coincidencia.group(3)), coincidencia.group(4)
+            ))
+            continue
+
+        coincidencia = re.match(
+            r"^([A-Z]+) is between ([A-Z]+) and ([A-Z]+)$", linea
+        )
+        if coincidencia:
+            reglas_medio.append((
+                coincidencia.group(1), coincidencia.group(2), coincidencia.group(3)
+            ))
 
 cambio = True
 while cambio:
     cambio = False
-    for y_nom, dx, dy, x_nom in reglas_from:
-        if x_nom in conocidos and y_nom not in conocidos:
-            conocidos[y_nom] = (conocidos[x_nom][0] + dx, conocidos[x_nom][1] + dy)
+    for nombre, dx, dy, base in reglas_desde:
+        if base in posiciones and nombre not in posiciones:
+            posiciones[nombre] = (posiciones[base][0] + dx, posiciones[base][1] + dy)
             cambio = True
-        elif y_nom in conocidos and x_nom not in conocidos:
-            conocidos[x_nom] = (conocidos[y_nom][0] - dx, conocidos[y_nom][1] - dy)
-            cambio = True
-
-    for z_nom, x_nom, y_nom in reglas_between:
-        if x_nom in conocidos and y_nom in conocidos and z_nom not in conocidos:
-            conocidos[z_nom] = (
-                (conocidos[x_nom][0] + conocidos[y_nom][0]) // 2,
-                (conocidos[x_nom][1] + conocidos[y_nom][1]) // 2,
-            )
-            cambio = True
-        elif z_nom in conocidos and x_nom in conocidos and y_nom not in conocidos:
-            conocidos[y_nom] = (
-                2 * conocidos[z_nom][0] - conocidos[x_nom][0],
-                2 * conocidos[z_nom][1] - conocidos[x_nom][1],
-            )
-            cambio = True
-        elif z_nom in conocidos and y_nom in conocidos and x_nom not in conocidos:
-            conocidos[x_nom] = (
-                2 * conocidos[z_nom][0] - conocidos[y_nom][0],
-                2 * conocidos[z_nom][1] - conocidos[y_nom][1],
-            )
+        elif nombre in posiciones and base not in posiciones:
+            posiciones[base] = (posiciones[nombre][0] - dx, posiciones[nombre][1] - dy)
             cambio = True
 
-if "X" in conocidos:
-    print(f"Coordenadas de X: {conocidos['X'][0]},{conocidos['X'][1]}")
+    for medio, extremo_a, extremo_b in reglas_medio:
+        if extremo_a in posiciones and extremo_b in posiciones and medio not in posiciones:
+            posiciones[medio] = (
+                (posiciones[extremo_a][0] + posiciones[extremo_b][0]) // 2,
+                (posiciones[extremo_a][1] + posiciones[extremo_b][1]) // 2,
+            )
+            cambio = True
+        elif medio in posiciones and extremo_a in posiciones and extremo_b not in posiciones:
+            posiciones[extremo_b] = (
+                2 * posiciones[medio][0] - posiciones[extremo_a][0],
+                2 * posiciones[medio][1] - posiciones[extremo_a][1],
+            )
+            cambio = True
+        elif medio in posiciones and extremo_b in posiciones and extremo_a not in posiciones:
+            posiciones[extremo_a] = (
+                2 * posiciones[medio][0] - posiciones[extremo_b][0],
+                2 * posiciones[medio][1] - posiciones[extremo_b][1],
+            )
+            cambio = True
+
+if "X" in posiciones:
+    print(f"Coordenadas de X: {posiciones['X'][0]},{posiciones['X'][1]}")
 else:
     def resolver_eje(eje):
-        ecs = []
-        for nom, val in conocidos.items():
-            ecs.append(({nom: 1}, val[eje]))
-        for y_nom, dx, dy, x_nom in reglas_from:
-            d = dx if eje == 0 else dy
-            ecs.append(({y_nom: 1, x_nom: -1}, d))
-        for z_nom, x_nom, y_nom in reglas_between:
-            ecs.append(({z_nom: 2, x_nom: -1, y_nom: -1}, 0))
+        """Resuelve un eje a la vez; las reglas de x e y son independientes."""
+        ecuaciones = []
+        for nombre, coord in posiciones.items():
+            ecuaciones.append(({nombre: 1}, coord[eje]))
+        for nombre, dx, dy, base in reglas_desde:
+            cambio = dx if eje == 0 else dy
+            ecuaciones.append(({nombre: 1, base: -1}, cambio))
+        for medio, extremo_a, extremo_b in reglas_medio:
+            ecuaciones.append(({medio: 2, extremo_a: -1, extremo_b: -1}, 0))
 
-        adj = {}
-        for coefs, _ in ecs:
-            vs = list(coefs.keys())
-            for v in vs:
-                adj.setdefault(v, set()).update(vs)
+        vecinos = {}
+        for coeficientes, _ in ecuaciones:
+            nombres = list(coeficientes)
+            for nombre in nombres:
+                vecinos.setdefault(nombre, set()).update(nombres)
 
-        comp, pila = set(), ["X"]
-        while pila:
-            u = pila.pop()
-            if u not in comp:
-                comp.add(u)
-                pila.extend(adj.get(u, set()) - comp)
+        conectadas, pendientes = set(), ["X"]
+        while pendientes:
+            nombre = pendientes.pop()
+            if nombre not in conectadas:
+                conectadas.add(nombre)
+                pendientes.extend(vecinos.get(nombre, set()) - conectadas)
 
-        vars_lista = sorted(comp)
-        idx = {v: i for i, v in enumerate(vars_lista)}
-        n = len(vars_lista)
+        variables = sorted(conectadas)
+        indices = {nombre: i for i, nombre in enumerate(variables)}
+        cantidad = len(variables)
 
-        mat = []
-        for coefs, rhs in ecs:
-            if any(v in comp for v in coefs):
-                fila = [Fraction(0)] * (n + 1)
-                for v, c in coefs.items():
-                    fila[idx[v]] += Fraction(c)
-                fila[n] = Fraction(rhs)
-                mat.append(fila)
+        matriz = []
+        for coeficientes, resultado in ecuaciones:
+            if any(nombre in conectadas for nombre in coeficientes):
+                fila = [Fraction(0)] * (cantidad + 1)
+                for nombre, coeficiente in coeficientes.items():
+                    fila[indices[nombre]] += Fraction(coeficiente)
+                fila[cantidad] = Fraction(resultado)
+                matriz.append(fila)
 
-        r = 0
-        for c in range(n):
-            pivote = next((i for i in range(r, len(mat)) if mat[i][c] != 0), None)
+        # Las fracciones evitan redondear las coordenadas durante Gauss.
+        fila_pivote = 0
+        for columna in range(cantidad):
+            pivote = next(
+                (i for i in range(fila_pivote, len(matriz)) if matriz[i][columna] != 0),
+                None
+            )
             if pivote is None:
                 continue
-            mat[r], mat[pivote] = mat[pivote], mat[r]
-            pv = mat[r][c]
-            mat[r] = [v / pv for v in mat[r]]
-            for i in range(len(mat)):
-                if i != r and mat[i][c] != 0:
-                    f = mat[i][c]
-                    mat[i] = [mat[i][j] - f * mat[r][j] for j in range(n + 1)]
-            r += 1
+            matriz[fila_pivote], matriz[pivote] = matriz[pivote], matriz[fila_pivote]
+            valor_pivote = matriz[fila_pivote][columna]
+            matriz[fila_pivote] = [valor / valor_pivote for valor in matriz[fila_pivote]]
+            for i in range(len(matriz)):
+                if i != fila_pivote and matriz[i][columna] != 0:
+                    factor = matriz[i][columna]
+                    matriz[i] = [
+                        matriz[i][j] - factor * matriz[fila_pivote][j]
+                        for j in range(cantidad + 1)
+                    ]
+            fila_pivote += 1
 
-        ix = idx["X"]
-        for fila in mat:
-            if fila[ix] == 1 and all(fila[j] == 0 for j in range(n) if j != ix):
-                return fila[n]
+        indice_x = indices["X"]
+        for fila in matriz:
+            if fila[indice_x] == 1 and all(
+                fila[j] == 0 for j in range(cantidad) if j != indice_x
+            ):
+                return fila[cantidad]
         return None
 
-    x_val = resolver_eje(0)
-    y_val = resolver_eje(1)
-    print(f"Coordenadas de X (Gauss): {x_val},{y_val}")
+    x = resolver_eje(0)
+    y = resolver_eje(1)
+    print(f"Coordenadas de X (Gauss): {x},{y}")

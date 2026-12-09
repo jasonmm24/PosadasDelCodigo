@@ -1,8 +1,8 @@
 # Posadas del Código
 
-Posadas del Código es un evento de programación inspirado en las aventuras navideñas:
-durante 12 días se resuelven problemas relacionados con los elfos, trenes, fábricas,
-volcanes y preparativos de Navidad.
+Posadas del Código es un evento de programación inspirado en las aventuras navideñas.
+Cada día plantea otro problema relacionado con elfos, trenes, fábricas, volcanes
+y preparativos de Navidad.
 
 ## Calendario
 
@@ -16,20 +16,24 @@ volcanes y preparativos de Navidad.
 | 6 | [Día 6](2026/Dia6) | Reorganización de luces | Disponible |
 | 7 | [Día 7](2026/Dia7) | Coordenadas y ubicaciones | Disponible |
 | 8 | [Día 8](2026/Dia8) | Generación de contraseñas | Disponible |
-| 9 | [Día 9](2026/Dia9) | Pendiente | Próximamente |
+| 9 | [Día 9](2026/Dia9) | Reparación de la máquina de helado | Disponible |
 | 10 | [Día 10](2026/Dia10) | Pendiente | Próximamente |
 | 11 | [Día 11](2026/Dia11) | Pendiente | Próximamente |
 | 12 | [Día 12](2026/Dia12) | Pendiente | Próximamente |
 
-## Formato de cada desafío
+## Qué hay en cada carpeta
 
-Cada carpeta contiene:
+En los días publicados encontrarás:
 
 - `problemas.md`: enunciado de las dos partes del día.
 - `input.txt`: datos de entrada.
-- `diaN.py` y `diaN_part2.py`: soluciones en Python.
+- `diaN.py` y, cuando corresponda, `diaN_part2.py`: soluciones en Python.
+- `solucion.md`: notas sobre cómo se resolvió el reto y la matemática usada.
 
-## Cómo ejecutar un reto
+Los días 10, 11 y 12 tienen sus carpetas preparadas, pero sus archivos siguen
+vacíos hasta que se publiquen esos retos.
+
+## Para ejecutar una solución
 
 Entra en la carpeta del día y ejecuta desde ahí el archivo correspondiente:
 
@@ -39,4 +43,5 @@ python dia1.py
 python dia1_part2.py
 ```
 
-Las soluciones usan el archivo `input.txt` ubicado en la misma carpeta.
+Los programas leen `input.txt` desde la carpeta del día, por eso hay que
+ejecutarlos desde allí. En el Día 1, las dos partes están en `dia1.py`.

@@ -1,9 +1,3 @@
-"""Dia 7, parte uno.
-
-Analiza las reglas de entrada y las convierte en relaciones nombradas.
-Resolver usa recursividad con memoizacion para encadenar dependencias.
-"""
-
 import re
 import sys
 from functools import lru_cache
@@ -17,12 +11,30 @@ with open("input.txt") as f:
         linea = linea.strip()
         if not linea:
             continue
-        if m := re.match(r"^([A-Z]+) is at (-?\d+),(-?\d+)$", linea):
-            reglas[m.group(1)] = ("at", int(m.group(2)), int(m.group(3)))
-        elif m := re.match(r"^([A-Z]+) is ([+-]?\d+),([+-]?\d+) from ([A-Z]+)$", linea):
-            reglas[m.group(1)] = ("from", int(m.group(2)), int(m.group(3)), m.group(4))
-        elif m := re.match(r"^([A-Z]+) is between ([A-Z]+) and ([A-Z]+)$", linea):
-            reglas[m.group(1)] = ("between", m.group(2), m.group(3))
+        coincidencia = re.match(r"^([A-Z]+) is at (-?\d+),(-?\d+)$", linea)
+        if coincidencia:
+            reglas[coincidencia.group(1)] = (
+                "at", int(coincidencia.group(2)), int(coincidencia.group(3))
+            )
+            continue
+
+        coincidencia = re.match(
+            r"^([A-Z]+) is ([+-]?\d+),([+-]?\d+) from ([A-Z]+)$", linea
+        )
+        if coincidencia:
+            reglas[coincidencia.group(1)] = (
+                "from", int(coincidencia.group(2)), int(coincidencia.group(3)),
+                coincidencia.group(4)
+            )
+            continue
+
+        coincidencia = re.match(
+            r"^([A-Z]+) is between ([A-Z]+) and ([A-Z]+)$", linea
+        )
+        if coincidencia:
+            reglas[coincidencia.group(1)] = (
+                "between", coincidencia.group(2), coincidencia.group(3)
+            )
 
 @lru_cache(maxsize=None)
 def resolver(nombre):
@@ -36,9 +48,9 @@ def resolver(nombre):
         bx, by = resolver(base)
         return bx + dx, by + dy
     elif tipo == "between":
-        x1, y1 = resolver(regla[1])
-        x2, y2 = resolver(regla[2])
-        return (x1 + x2) // 2, (y1 + y2) // 2
+        x_a, y_a = resolver(regla[1])
+        x_b, y_b = resolver(regla[2])
+        return (x_a + x_b) // 2, (y_a + y_b) // 2
 
 x, y = resolver("SHOVEL")
 print(f"SHOVEL: {x},{y}")
