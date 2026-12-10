@@ -17,7 +17,7 @@ y preparativos de Navidad.
 | 7 | [Día 7](2026/Dia7) | Coordenadas y ubicaciones | Disponible |
 | 8 | [Día 8](2026/Dia8) | Generación de contraseñas | Disponible |
 | 9 | [Día 9](2026/Dia9) | Reparación de la máquina de helado | Disponible |
-| 10 | [Día 10](2026/Dia10) | Pendiente | Próximamente |
+| 10 | [Día 10](2026/Dia10) | Robots sobre el lago helado | Disponible |
 | 11 | [Día 11](2026/Dia11) | Pendiente | Próximamente |
 | 12 | [Día 12](2026/Dia12) | Pendiente | Próximamente |
 
@@ -30,7 +30,7 @@ En los días publicados encontrarás:
 - `diaN.py` y, cuando corresponda, `diaN_part2.py`: soluciones en Python.
 - `solucion.md`: notas sobre cómo se resolvió el reto y la matemática usada.
 
-Los días 10, 11 y 12 tienen sus carpetas preparadas, pero sus archivos siguen
+Los días 11 y 12 tienen sus carpetas preparadas, pero sus archivos siguen
 vacíos hasta que se publiquen esos retos.
 
 ## Para ejecutar una solución
