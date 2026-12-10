@@ -5,8 +5,10 @@ los resultados.
 
 Para la primera parte calculé la distancia de cada robot a cada refugio con
 BFS. Después armé una tabla de costos: cada fila representa un robot y cada
-columna un refugio. El algoritmo húngaro elige un refugio distinto para cada
-robot con el menor total de pasos.
+columna un refugio. La función `costo_minimo_asignacion()` busca qué refugio
+darle a cada robot, sin repetir refugios, para que la suma de pasos sea lo más
+baja posible. No basta con mandar a cada robot a su refugio más cercano,
+porque dos robots podrían elegir el mismo.
 
 En mi entrada las regiones dieron `56`, `108`, `76`, `156` y `728`. Su
 producto es `52201304064`. La solución está en [dia10.py](dia10.py).

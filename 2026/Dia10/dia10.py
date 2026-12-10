@@ -18,7 +18,8 @@ def bfs_distancias(mapa, inicio):
     return dist
 
 
-def hungaro(costo):
+def costo_minimo_asignacion(costo):
+    """Calcula el costo mínimo asignando un refugio distinto a cada robot."""
     n, m = len(costo), len(costo[0])
     u = [0] * (n + 1)
     v = [0] * (m + 1)
@@ -78,7 +79,7 @@ for idx, mapa in enumerate(bloques, 1):
         d = bfs_distancias(mapa, rob)
         matriz_costos.append([d.get(s, INF) for s in refugios])
 
-    min_pasos = hungaro(matriz_costos)
+    min_pasos = costo_minimo_asignacion(matriz_costos)
     print(f"Región {idx}: {min_pasos} pasos")
     producto *= min_pasos
 
