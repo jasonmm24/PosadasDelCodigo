@@ -1,9 +1,9 @@
 import re
 from fractions import Fraction
 
-posiciones = {}
-reglas_desde = []
-reglas_medio = []
+pos = {}
+desde = []
+medios = []
 
 with open("input.txt") as f:
     for linea in f:
@@ -11,75 +11,74 @@ with open("input.txt") as f:
         if not linea:
             continue
 
-        coincidencia = re.match(r"^([A-Z]+) is at (-?\d+),(-?\d+)$", linea)
-        if coincidencia:
-            posiciones[coincidencia.group(1)] = (
-                int(coincidencia.group(2)), int(coincidencia.group(3))
+        m = re.match(r"^([A-Z]+) is at (-?\d+),(-?\d+)$", linea)
+        if m:
+            pos[m.group(1)] = (
+                int(m.group(2)), int(m.group(3))
             )
             continue
 
-        coincidencia = re.match(
+        m = re.match(
             r"^([A-Z]+) is ([+-]?\d+),([+-]?\d+) from ([A-Z]+)$", linea
         )
-        if coincidencia:
-            reglas_desde.append((
-                coincidencia.group(1), int(coincidencia.group(2)),
-                int(coincidencia.group(3)), coincidencia.group(4)
+        if m:
+            desde.append((
+                m.group(1), int(m.group(2)),
+                int(m.group(3)), m.group(4)
             ))
             continue
 
-        coincidencia = re.match(
+        m = re.match(
             r"^([A-Z]+) is between ([A-Z]+) and ([A-Z]+)$", linea
         )
-        if coincidencia:
-            reglas_medio.append((
-                coincidencia.group(1), coincidencia.group(2), coincidencia.group(3)
+        if m:
+            medios.append((
+                m.group(1), m.group(2), m.group(3)
             ))
 
 cambio = True
 while cambio:
     cambio = False
-    for nombre, dx, dy, base in reglas_desde:
-        if base in posiciones and nombre not in posiciones:
-            posiciones[nombre] = (posiciones[base][0] + dx, posiciones[base][1] + dy)
+    for nombre, dx, dy, base in desde:
+        if base in pos and nombre not in pos:
+            pos[nombre] = (pos[base][0] + dx, pos[base][1] + dy)
             cambio = True
-        elif nombre in posiciones and base not in posiciones:
-            posiciones[base] = (posiciones[nombre][0] - dx, posiciones[nombre][1] - dy)
-            cambio = True
-
-    for medio, extremo_a, extremo_b in reglas_medio:
-        if extremo_a in posiciones and extremo_b in posiciones and medio not in posiciones:
-            posiciones[medio] = (
-                (posiciones[extremo_a][0] + posiciones[extremo_b][0]) // 2,
-                (posiciones[extremo_a][1] + posiciones[extremo_b][1]) // 2,
-            )
-            cambio = True
-        elif medio in posiciones and extremo_a in posiciones and extremo_b not in posiciones:
-            posiciones[extremo_b] = (
-                2 * posiciones[medio][0] - posiciones[extremo_a][0],
-                2 * posiciones[medio][1] - posiciones[extremo_a][1],
-            )
-            cambio = True
-        elif medio in posiciones and extremo_b in posiciones and extremo_a not in posiciones:
-            posiciones[extremo_a] = (
-                2 * posiciones[medio][0] - posiciones[extremo_b][0],
-                2 * posiciones[medio][1] - posiciones[extremo_b][1],
-            )
+        elif nombre in pos and base not in pos:
+            pos[base] = (pos[nombre][0] - dx, pos[nombre][1] - dy)
             cambio = True
 
-if "X" in posiciones:
-    print(f"Coordenadas de X: {posiciones['X'][0]},{posiciones['X'][1]}")
+    for medio, a, b in medios:
+        if a in pos and b in pos and medio not in pos:
+            pos[medio] = (
+                (pos[a][0] + pos[b][0]) // 2,
+                (pos[a][1] + pos[b][1]) // 2,
+            )
+            cambio = True
+        elif medio in pos and a in pos and b not in pos:
+            pos[b] = (
+                2 * pos[medio][0] - pos[a][0],
+                2 * pos[medio][1] - pos[a][1],
+            )
+            cambio = True
+        elif medio in pos and b in pos and a not in pos:
+            pos[a] = (
+                2 * pos[medio][0] - pos[b][0],
+                2 * pos[medio][1] - pos[b][1],
+            )
+            cambio = True
+
+if "X" in pos:
+    print(f"{pos['X'][0]},{pos['X'][1]}")
 else:
     def resolver_eje(eje):
-        """Resuelve un eje a la vez; las reglas de x e y son independientes."""
         ecuaciones = []
-        for nombre, coord in posiciones.items():
+        for nombre, coord in pos.items():
             ecuaciones.append(({nombre: 1}, coord[eje]))
-        for nombre, dx, dy, base in reglas_desde:
+        for nombre, dx, dy, base in desde:
             cambio = dx if eje == 0 else dy
             ecuaciones.append(({nombre: 1, base: -1}, cambio))
-        for medio, extremo_a, extremo_b in reglas_medio:
-            ecuaciones.append(({medio: 2, extremo_a: -1, extremo_b: -1}, 0))
+        for medio, a, b in medios:
+            ecuaciones.append(({medio: 2, a: -1, b: -1}, 0))
 
         vecinos = {}
         for coeficientes, _ in ecuaciones:
@@ -138,4 +137,4 @@ else:
 
     x = resolver_eje(0)
     y = resolver_eje(1)
-    print(f"Coordenadas de X (Gauss): {x},{y}")
+    print(f"{x},{y}")

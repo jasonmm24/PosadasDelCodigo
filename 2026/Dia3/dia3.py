@@ -10,7 +10,6 @@ for r in range(filas):
         if mapa[r][c] != '#':
             continue
         
-        # Desde aquí, un cuadrado más grande ya se saldría del mapa.
         max_d = min(filas - 1 - r, columnas - 1 - c)
         
         for lado in range(1, max_d + 1):
@@ -19,4 +18,4 @@ for r in range(filas):
                 mapa[r + lado][c + lado] == '#'):
                 total += 1
 
-print("Total:", total)
+print(total)

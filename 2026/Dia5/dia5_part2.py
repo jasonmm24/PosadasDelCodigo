@@ -2,7 +2,6 @@ import re
 from collections import deque
 
 def aplicar_boton(numero, boton):
-    """Devuelve el resultado de pulsar este botón."""
     if boton == "oct":
         return int(oct(numero)[2:])
     elif boton == "bksp":
@@ -31,4 +30,4 @@ while cola:
             visitados.add(nuevo)
             cola.append(nuevo)
 
-print("Total:", sum(visitados))
+print(sum(visitados))

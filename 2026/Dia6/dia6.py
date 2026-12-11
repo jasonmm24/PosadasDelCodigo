@@ -14,26 +14,26 @@ with open("input.txt") as f:
             grafo[v].add(nodo)
 
 lado = math.isqrt(len(grafo))
-distancia_centro = lado - 1
+dist_centro = lado - 1
 
 esquinas = [nodo for nodo, vecinos in grafo.items() if len(vecinos) == 2]
 
 def bfs(inicio):
-    distancias = {inicio: 0}
+    dist = {inicio: 0}
     cola = deque([inicio])
     while cola:
         nodo = cola.popleft()
         for vecino in grafo[nodo]:
-            if vecino not in distancias:
-                distancias[vecino] = distancias[nodo] + 1
+            if vecino not in dist:
+                dist[vecino] = dist[nodo] + 1
                 cola.append(vecino)
-    return distancias
+    return dist
 
-distancias_esquinas = [bfs(esquina) for esquina in esquinas]
+dist_esq = [bfs(esquina) for esquina in esquinas]
 
 centro = [
     nodo for nodo in grafo
-    if all(distancias[nodo] == distancia_centro for distancias in distancias_esquinas)
+    if all(dist[nodo] == dist_centro for dist in dist_esq)
 ]
 
-print("Centro:", centro)
+print(centro[0])

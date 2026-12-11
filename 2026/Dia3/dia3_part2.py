@@ -15,8 +15,7 @@ for r1, c1 in arboles:
             continue
         dr = r2 - r1
         dc = c2 - c1
-        # Giro el vector para comprobar dónde caerían las otras dos esquinas.
         if (r2 - dc, c2 + dr) in arboles and (r1 - dc, c1 + dr) in arboles:
             total += 1
 
-print("Total:", total // 4)
+print(total // 4)

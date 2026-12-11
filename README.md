@@ -18,7 +18,7 @@ y preparativos de Navidad.
 | 8 | [Día 8](2026/Dia8) | Generación de contraseñas | Disponible |
 | 9 | [Día 9](2026/Dia9) | Reparación de la máquina de helado | Disponible |
 | 10 | [Día 10](2026/Dia10) | Robots sobre el lago helado | Disponible |
-| 11 | [Día 11](2026/Dia11) | Pendiente | Próximamente |
+| 11 | [Día 11](2026/Dia11) | Programa de logística del almacén | Disponible |
 | 12 | [Día 12](2026/Dia12) | Pendiente | Próximamente |
 
 ## Qué hay en cada carpeta

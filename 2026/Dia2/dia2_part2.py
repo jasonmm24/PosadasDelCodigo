@@ -2,15 +2,14 @@ colores = ['r', 'o', 'y', 'g', 'b', 'v']
 prioridad = ['r', 'v', 'b', 'g', 'y', 'o']
 
 with open("input.txt") as f:
-    instrucciones = f.read().strip()
+    instr = f.read().strip()
 
-# Los colores al principio de esta lista se usan antes.
-ordenadas = sorted(instrucciones, key=lambda color: prioridad.index(color))
+orden = sorted(instr, key=lambda color: prioridad.index(color))
 
 pos = 0
 total = 0
 
-for color in ordenadas:
+for color in orden:
     while True:
         pos += 1
         total += 1
@@ -21,4 +20,4 @@ for color in ordenadas:
         if colores[pos] == color:
             break
 
-print("Pasos totales:", total)
+print(total)

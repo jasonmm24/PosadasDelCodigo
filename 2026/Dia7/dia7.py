@@ -11,29 +11,29 @@ with open("input.txt") as f:
         linea = linea.strip()
         if not linea:
             continue
-        coincidencia = re.match(r"^([A-Z]+) is at (-?\d+),(-?\d+)$", linea)
-        if coincidencia:
-            reglas[coincidencia.group(1)] = (
-                "at", int(coincidencia.group(2)), int(coincidencia.group(3))
+        m = re.match(r"^([A-Z]+) is at (-?\d+),(-?\d+)$", linea)
+        if m:
+            reglas[m.group(1)] = (
+                "at", int(m.group(2)), int(m.group(3))
             )
             continue
 
-        coincidencia = re.match(
+        m = re.match(
             r"^([A-Z]+) is ([+-]?\d+),([+-]?\d+) from ([A-Z]+)$", linea
         )
-        if coincidencia:
-            reglas[coincidencia.group(1)] = (
-                "from", int(coincidencia.group(2)), int(coincidencia.group(3)),
-                coincidencia.group(4)
+        if m:
+            reglas[m.group(1)] = (
+                "from", int(m.group(2)), int(m.group(3)),
+                m.group(4)
             )
             continue
 
-        coincidencia = re.match(
+        m = re.match(
             r"^([A-Z]+) is between ([A-Z]+) and ([A-Z]+)$", linea
         )
-        if coincidencia:
-            reglas[coincidencia.group(1)] = (
-                "between", coincidencia.group(2), coincidencia.group(3)
+        if m:
+            reglas[m.group(1)] = (
+                "between", m.group(2), m.group(3)
             )
 
 @lru_cache(maxsize=None)
@@ -53,4 +53,4 @@ def resolver(nombre):
         return (x_a + x_b) // 2, (y_a + y_b) // 2
 
 x, y = resolver("SHOVEL")
-print(f"SHOVEL: {x},{y}")
+print(f"{x},{y}")

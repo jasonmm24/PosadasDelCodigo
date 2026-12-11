@@ -18,4 +18,4 @@ while len(cadena) < fin:
     paso += 1
 
 password = "".join(cadena[inicio - 1 : fin])
-print("Contraseña:", password)
+print(password)

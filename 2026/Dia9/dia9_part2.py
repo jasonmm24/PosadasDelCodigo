@@ -19,7 +19,7 @@ CONEXIONES = {
     'J': frozenset({'N', 'W'}),
 }
 
-PISTA_POR_CONEXION = {v: k for k, v in CONEXIONES.items()}
+PISTA = {v: k for k, v in CONEXIONES.items()}
 
 TIEMPO_BASE = {
     '|': 2,
@@ -65,7 +65,7 @@ for celda, (r, c) in enumerate(celdas):
 num_aristas = len(aristas)
 
 # Una conexión puede estar puesta (1), descartada (-1) o pendiente (0).
-pendientes_iniciales = []
+iniciales = []
 for celda, (r, c) in enumerate(celdas):
     pista = mapa[r][c]
     if pista in CONEXIONES:
@@ -74,7 +74,7 @@ for celda, (r, c) in enumerate(celdas):
             nr, nc = r + dr, c + dc
             if (nr, nc) in id_celda:
                 num_arista = id_arista[(celda, id_celda[(nr, nc)])]
-                pendientes_iniciales.append((num_arista, 1 if d in conexiones else -1))
+                iniciales.append((num_arista, 1 if d in conexiones else -1))
 
 def propagar(estado, pendientes):
     """Aplica lo que ya se sabe y corta si alguna regla no se puede cumplir."""
@@ -175,7 +175,7 @@ def buscar(estado):
                 return resultado
     return None
 
-estado_inicial = propagar([0] * num_aristas, pendientes_iniciales)
+estado_inicial = propagar([0] * num_aristas, iniciales)
 solucion = buscar(estado_inicial)
 
 if solucion is None:
@@ -191,8 +191,8 @@ else:
                 num_arista = id_arista[(celda, id_celda[(nr, nc)])]
                 if solucion[num_arista] == 1:
                     conexiones.add(d)
-        pista = PISTA_POR_CONEXION[frozenset(conexiones)]
+        pista = PISTA[frozenset(conexiones)]
         mapa[r][c] = pista
         total += TIEMPO_BASE[pista] * (1 + r + 1000 * c)
 
-    print("Tiempo total:", total)
+    print(total)

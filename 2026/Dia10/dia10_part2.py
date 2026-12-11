@@ -108,9 +108,8 @@ with open("input.txt") as f:
     bloques = [b.strip().splitlines() for b in f.read().strip().split("\n\n") if b.strip()]
 
 producto = 1
-for idx, mapa in enumerate(bloques, 1):
+for mapa in bloques:
     pasos = resolver_region(mapa)
-    print(f"Región {idx}: {pasos} instrucciones")
     producto *= pasos
 
-print("Producto total:", producto)
+print(producto)

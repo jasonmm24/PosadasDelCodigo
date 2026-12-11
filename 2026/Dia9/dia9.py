@@ -15,7 +15,7 @@ CONEXIONES = {
     'J': frozenset({'N', 'W'}),
 }
 
-PISTA_POR_CONEXION = {v: k for k, v in CONEXIONES.items()}
+PISTA = {v: k for k, v in CONEXIONES.items()}
 
 TIEMPO_BASE = {
     '|': 2,
@@ -54,11 +54,11 @@ while cambio:
                         prohibidas.add(d)
 
             if len(necesarias) == 2:
-                mapa[r][c] = PISTA_POR_CONEXION[frozenset(necesarias)]
+                mapa[r][c] = PISTA[frozenset(necesarias)]
                 cambio = True
             elif len(prohibidas) == 2:
                 restantes = frozenset(DIRECCIONES.keys()) - prohibidas
-                mapa[r][c] = PISTA_POR_CONEXION[restantes]
+                mapa[r][c] = PISTA[restantes]
                 cambio = True
 
 # Las pistas que no pude deducir no se incluyen en el costo.
@@ -70,4 +70,4 @@ for r in range(filas):
             factor = 1 + r + 1000 * c
             total += TIEMPO_BASE[pista] * factor
 
-print("Tiempo total:", total)
+print(total)

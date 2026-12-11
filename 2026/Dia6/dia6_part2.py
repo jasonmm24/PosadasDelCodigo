@@ -17,16 +17,15 @@ lado = math.isqrt(len(grafo))
 esquinas = [nodo for nodo, vecinos in grafo.items() if len(vecinos) == 2]
 
 def bfs(inicio):
-    """Devuelve cuántos cables separan el inicio de cada luz."""
-    distancias = {inicio: 0}
+    dist = {inicio: 0}
     cola = deque([inicio])
     while cola:
         nodo = cola.popleft()
         for vecino in grafo[nodo]:
-            if vecino not in distancias:
-                distancias[vecino] = distancias[nodo] + 1
+            if vecino not in dist:
+                dist[vecino] = dist[nodo] + 1
                 cola.append(vecino)
-    return distancias
+    return dist
 
 esquina_a = esquinas[0]
 dist_a = bfs(esquina_a)
@@ -63,5 +62,5 @@ for i in range(8):
         for nombre, objetivo in objetivos.items()
     ):
         x, y = transformaciones(*coordenadas['2026'])[i]
-        print(f"Coordenadas: {x + dx},{y + dy}")
+        print(f"{x + dx},{y + dy}")
         break

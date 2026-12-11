@@ -5,7 +5,7 @@ los resultados.
 
 Para la primera parte calculé la distancia de cada robot a cada refugio con
 BFS. Después armé una tabla de costos: cada fila representa un robot y cada
-columna un refugio. La función `costo_minimo_asignacion()` busca qué refugio
+columna un refugio. La función `asignar()` busca qué refugio
 darle a cada robot, sin repetir refugios, para que la suma de pasos sea lo más
 baja posible. No basta con mandar a cada robot a su refugio más cercano,
 porque dos robots podrían elegir el mismo.

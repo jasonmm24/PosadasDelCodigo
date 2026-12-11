@@ -20,4 +20,4 @@ def periodo_minimo(codigo):
 with open("input.txt") as f:
     barras = "".join(f.read().split())
 
-print("Minimo:", periodo_minimo(barras))
+print(periodo_minimo(barras))

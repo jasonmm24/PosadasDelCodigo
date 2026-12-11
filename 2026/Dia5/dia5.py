@@ -18,15 +18,15 @@ def aplicar_boton(numero, boton):
 with open("input.txt") as f:
     botones = re.findall(r'\[([^\]]+)\]', f.read())
 
-alcanzables = {0}
-actuales = {0}
+vistos = {0}
+capa = {0}
 
 for _ in range(3):
-    nuevos = set()
-    for numero in actuales:
+    sig = set()
+    for numero in capa:
         for boton in botones:
-            nuevos.add(aplicar_boton(numero, boton))
-    alcanzables.update(nuevos)
-    actuales = nuevos
+            sig.add(aplicar_boton(numero, boton))
+    vistos.update(sig)
+    capa = sig
 
-print("Total:", sum(alcanzables))
+print(sum(vistos))

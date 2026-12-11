@@ -1,11 +1,11 @@
 colores = ['r', 'o', 'y', 'g', 'b', 'v']
 
 with open("input.txt") as f:
-    instrucciones = f.read().strip()
+    instr = f.read().strip()
 pos = 0
 total = 0
 
-for color in instrucciones:
+for color in instr:
     while True:
         pos += 1
         total += 1
@@ -16,4 +16,4 @@ for color in instrucciones:
         if colores[pos] == color:
             break
 
-print("Pasos totales:", total)
+print(total)
