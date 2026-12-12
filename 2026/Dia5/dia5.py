@@ -15,18 +15,23 @@ def aplicar_boton(numero, boton):
     else:
         return int(boton) if numero == 0 else int(str(numero) + boton)
 
-with open("input.txt") as f:
-    botones = re.findall(r'\[([^\]]+)\]', f.read())
 
-vistos = {0}
-capa = {0}
+def explorar():
+    with open("input.txt") as archivo:
+        botones = re.findall(r"\[([^\]]+)\]", archivo.read())
 
-for _ in range(3):
-    sig = set()
-    for numero in capa:
-        for boton in botones:
-            sig.add(aplicar_boton(numero, boton))
-    vistos.update(sig)
-    capa = sig
+    alcanzados = {0}
+    frontera = {0}
+    for _ in range(3):
+        siguiente = {
+            aplicar_boton(numero, boton)
+            for numero in frontera
+            for boton in botones
+        }
+        alcanzados |= siguiente
+        frontera = siguiente
+    return sum(alcanzados)
 
-print(sum(vistos))
+
+if __name__ == "__main__":
+    print(explorar())

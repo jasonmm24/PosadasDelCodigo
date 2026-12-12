@@ -1,13 +1,6 @@
 import math
 import re
 
-with open("input.txt") as f:
-    texto = f.read()
-
-semilla = re.search(r"Seed:\s*(\S+)", texto).group(1)
-inicio = int(re.search(r"Password start:\s*(\d+)", texto).group(1))
-largo = int(re.search(r"Password length:\s*(\d+)", texto).group(1))
-
 def obtener_letra(semilla, indice):
     n_semilla = len(semilla)
     while indice >= n_semilla:
@@ -19,10 +12,20 @@ def obtener_letra(semilla, indice):
         indice = 2 * paso - 2 - lugar
     return semilla[indice]
 
-inicio2 = inicio + 100_000_000_000_000
-password = "".join(
-    obtener_letra(semilla, inicio2 - 1 + offset)
-    for offset in range(largo)
-)
 
-print(password)
+def generar_password():
+    with open("input.txt") as archivo:
+        texto = archivo.read()
+
+    semilla = re.search(r"Seed:\s*(\S+)", texto).group(1)
+    inicio = int(re.search(r"Password start:\s*(\d+)", texto).group(1))
+    largo = int(re.search(r"Password length:\s*(\d+)", texto).group(1))
+    inicio += 100_000_000_000_000
+    return "".join(
+        obtener_letra(semilla, inicio - 1 + offset)
+        for offset in range(largo)
+    )
+
+
+if __name__ == "__main__":
+    print(generar_password())

@@ -1,21 +1,23 @@
 import re
 
-with open("input.txt") as f:
-    texto = f.read()
 
-semilla = re.search(r"Seed:\s*(\S+)", texto).group(1)
-inicio = int(re.search(r"Password start:\s*(\d+)", texto).group(1))
-largo = int(re.search(r"Password length:\s*(\d+)", texto).group(1))
+def generar_password():
+    with open("input.txt") as archivo:
+        texto = archivo.read()
 
-cadena = list(semilla)
-fin = inicio - 1 + largo
-paso = 1
+    semilla = re.search(r"Seed:\s*(\S+)", texto).group(1)
+    inicio = int(re.search(r"Password start:\s*(\d+)", texto).group(1))
+    largo = int(re.search(r"Password length:\s*(\d+)", texto).group(1))
 
-# Los bloques crecen de uno en uno y se agregan al revés.
-while len(cadena) < fin:
-    bloque = cadena[paso - 1 : 2 * paso - 1]
-    cadena.extend(reversed(bloque))
-    paso += 1
+    cadena = list(semilla)
+    fin = inicio - 1 + largo
+    bloque = 1
+    while len(cadena) < fin:
+        fragmento = cadena[bloque - 1 : 2 * bloque - 1]
+        cadena.extend(reversed(fragmento))
+        bloque += 1
+    return "".join(cadena[inicio - 1 : fin])
 
-password = "".join(cadena[inicio - 1 : fin])
-print(password)
+
+if __name__ == "__main__":
+    print(generar_password())

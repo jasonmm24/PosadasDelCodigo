@@ -5,8 +5,8 @@ pos = {}
 desde = []
 medios = []
 
-with open("input.txt") as f:
-    for linea in f:
+with open("input.txt") as archivo:
+    for linea in archivo:
         linea = linea.strip()
         if not linea:
             continue

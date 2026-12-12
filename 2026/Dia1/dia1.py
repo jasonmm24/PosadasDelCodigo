@@ -1,16 +1,20 @@
 from collections import Counter
 
-with open("input.txt") as f:
-    nums = [int(line.strip()) for line in f if line.strip()]
 
-conteo = Counter(nums)
-mas = conteo.most_common(3)
+def resolver():
+    with open("input.txt") as archivo:
+        numeros = [int(linea) for linea in archivo if linea.strip()]
 
-parte1 = mas[0][0] * mas[1][0] * mas[2][0]
+    cuentas = Counter(numeros)
+    frecuentes = cuentas.most_common(3)
+    escasos = sorted(cuentas, key=cuentas.get)[:3]
 
-print(parte1)
+    mas_usados = frecuentes[0][0] * frecuentes[1][0] * frecuentes[2][0]
+    menos_usados = escasos[0] * escasos[1] * escasos[2]
+    return mas_usados, menos_usados
 
-menos = conteo.most_common()[-3:]
-parte2 = menos[0][0] * menos[1][0] * menos[2][0]
 
-print(parte2)
+if __name__ == "__main__":
+    primera, segunda = resolver()
+    print(primera)
+    print(segunda)

@@ -11,8 +11,8 @@ def periodo_minimo(codigo):
             return periodo
     return largo
 
-with open("input.txt") as f:
-    lineas = [linea.strip() for linea in f if linea.strip()]
 
-total = sum(periodo_minimo(linea) for linea in lineas)
-print(total)
+if __name__ == "__main__":
+    with open("input.txt") as archivo:
+        barras = [linea.strip() for linea in archivo if linea.strip()]
+    print(sum(periodo_minimo(barra) for barra in barras))

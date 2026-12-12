@@ -30,8 +30,8 @@ TIEMPO_BASE = {
     'J': 13,
 }
 
-with open("input.txt") as f:
-    mapa = [list(linea.strip()) for linea in f if linea.strip()]
+with open("input.txt") as archivo:
+    mapa = [list(linea.strip()) for linea in archivo if linea.strip()]
 
 filas, columnas = len(mapa), len(mapa[0])
 

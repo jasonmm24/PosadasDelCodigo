@@ -1,8 +1,11 @@
 # Posadas del Código
 
-Posadas del Código es un evento de programación inspirado en las aventuras navideñas.
-Cada día plantea otro problema relacionado con elfos, trenes, fábricas, volcanes
-y preparativos de Navidad.
+Guardé aquí las soluciones que fui escribiendo para los retos de
+Posadas del Código durante diciembre de 2026. Cada carpeta incluye el
+enunciado, los datos que usé y una explicación corta de cómo resolví el
+problema.
+
+Los programas están escritos en Python y no usan dependencias externas.
 
 ## Calendario
 
@@ -19,29 +22,14 @@ y preparativos de Navidad.
 | 9 | [Día 9](2026/Dia9) | Reparación de la máquina de helado | Disponible |
 | 10 | [Día 10](2026/Dia10) | Robots sobre el lago helado | Disponible |
 | 11 | [Día 11](2026/Dia11) | Programa de logística del almacén | Disponible |
-| 12 | [Día 12](2026/Dia12) | Pendiente | Próximamente |
+| 12 | [Día 12](2026/Dia12) | Taller final del evento | Disponible |
 
-## Qué hay en cada carpeta
+## Ejecutar una solución
 
-En los días publicados encontrarás:
-
-- `problemas.md`: enunciado de las dos partes del día.
-- `input.txt`: datos de entrada.
-- `diaN.py` y, cuando corresponda, `diaN_part2.py`: soluciones en Python.
-- `solucion.md`: notas sobre cómo se resolvió el reto y la matemática usada.
-
-Los días 11 y 12 tienen sus carpetas preparadas, pero sus archivos siguen
-vacíos hasta que se publiquen esos retos.
-
-## Para ejecutar una solución
-
-Entra en la carpeta del día y ejecuta desde ahí el archivo correspondiente:
+Los archivos toman `input.txt` de su propia carpeta. Desde la raíz:
 
 ```bash
-cd 2026/Dia1
-python dia1.py
-python dia1_part2.py
+cd 2026/Dia11
+python3 dia11.py
+python3 dia11_part2.py
 ```
-
-Los programas leen `input.txt` desde la carpeta del día, por eso hay que
-ejecutarlos desde allí. En el Día 1, las dos partes están en `dia1.py`.

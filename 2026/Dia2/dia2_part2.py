@@ -1,23 +1,21 @@
-colores = ['r', 'o', 'y', 'g', 'b', 'v']
-prioridad = ['r', 'v', 'b', 'g', 'y', 'o']
+RUEDA = ("r", "o", "y", "g", "b", "v")
+ORDEN_OPTIMO = {"r": 0, "v": 1, "b": 2, "g": 3, "y": 4, "o": 5}
 
-with open("input.txt") as f:
-    instr = f.read().strip()
 
-orden = sorted(instr, key=lambda color: prioridad.index(color))
+def recorrer_en_grupos():
+    with open("input.txt") as archivo:
+        colores = archivo.read().strip()
 
-pos = 0
-total = 0
+    posicion = 0
+    movimientos = 0
+    for color in sorted(colores, key=ORDEN_OPTIMO.get):
+        while True:
+            posicion = (posicion + 1) % len(RUEDA)
+            movimientos += 1
+            if RUEDA[posicion] == color:
+                break
+    return movimientos
 
-for color in orden:
-    while True:
-        pos += 1
-        total += 1
-        
-        if pos == 6:
-            pos = 0
-            
-        if colores[pos] == color:
-            break
 
-print(total)
+if __name__ == "__main__":
+    print(recorrer_en_grupos())

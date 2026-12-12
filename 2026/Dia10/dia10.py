@@ -64,8 +64,12 @@ def asignar(costo):
     return -v[0]
 
 
-with open("input.txt") as f:
-    bloques = [b.strip().splitlines() for b in f.read().strip().split("\n\n") if b.strip()]
+with open("input.txt") as archivo:
+    bloques = [
+        bloque.strip().splitlines()
+        for bloque in archivo.read().strip().split("\n\n")
+        if bloque.strip()
+    ]
 
 producto = 1
 INF = 10**12

@@ -1,4 +1,4 @@
-# A cada dirección le guardo su vecina y la dirección que debe conectar.
+# Las reglas son distintas para cada lado de una pista.
 DIRECCIONES = {
     'N': (-1, 0, 'S'),
     'S': (1, 0, 'N'),
@@ -26,12 +26,12 @@ TIEMPO_BASE = {
     'J': 13,
 }
 
-with open("input.txt") as f:
-    mapa = [list(linea.strip()) for linea in f if linea.strip()]
+with open("input.txt") as archivo:
+    mapa = [list(linea.strip()) for linea in archivo if linea.strip()]
 
 filas, columnas = len(mapa), len(mapa[0])
 
-# Vuelvo a recorrer el mapa: una pista nueva puede aclarar la de al lado.
+# Las pistas nuevas pueden volver a aclarar vecinas ya revisadas.
 cambio = True
 while cambio:
     cambio = False
@@ -61,7 +61,7 @@ while cambio:
                 mapa[r][c] = PISTA[restantes]
                 cambio = True
 
-# Las pistas que no pude deducir no se incluyen en el costo.
+# Si una celda no quedó resuelta, no suma al total.
 total = 0
 for r in range(filas):
     for c in range(columnas):
