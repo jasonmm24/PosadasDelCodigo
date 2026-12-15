@@ -15,18 +15,23 @@ def aplicar_boton(numero, boton):
     else:
         return int(boton) if numero == 0 else int(str(numero) + boton)
 
-with open("input.txt") as f:
-    botones = re.findall(r'\[([^\]]+)\]', f.read())
 
-alcanzables = {0}
-actuales = {0}
+def explorar():
+    with open("input.txt") as archivo:
+        botones = re.findall(r"\[([^\]]+)\]", archivo.read())
 
-for _ in range(3):
-    nuevos = set()
-    for numero in actuales:
-        for boton in botones:
-            nuevos.add(aplicar_boton(numero, boton))
-    alcanzables.update(nuevos)
-    actuales = nuevos
+    alcanzados = {0}
+    frontera = {0}
+    for _ in range(3):
+        siguiente = {
+            aplicar_boton(numero, boton)
+            for numero in frontera
+            for boton in botones
+        }
+        alcanzados |= siguiente
+        frontera = siguiente
+    return sum(alcanzados)
 
-print("Total:", sum(alcanzables))
+
+if __name__ == "__main__":
+    print(explorar())

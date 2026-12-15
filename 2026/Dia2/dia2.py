@@ -1,19 +1,20 @@
-colores = ['r', 'o', 'y', 'g', 'b', 'v']
+RUEDA = ("r", "o", "y", "g", "b", "v")
 
-with open("input.txt") as f:
-    instrucciones = f.read().strip()
-pos = 0
-total = 0
 
-for color in instrucciones:
-    while True:
-        pos += 1
-        total += 1
-        
-        if pos == 6:
-            pos = 0
-            
-        if colores[pos] == color:
-            break
+def recorrer():
+    with open("input.txt") as archivo:
+        objetivo = archivo.read().strip()
 
-print("Pasos totales:", total)
+    rueda_actual = 0
+    pulsaciones = 0
+    for siguiente in objetivo:
+        while True:
+            rueda_actual = (rueda_actual + 1) % len(RUEDA)
+            pulsaciones += 1
+            if RUEDA[rueda_actual] == siguiente:
+                break
+    return pulsaciones
+
+
+if __name__ == "__main__":
+    print(recorrer())

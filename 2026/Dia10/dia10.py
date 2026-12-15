@@ -18,7 +18,7 @@ def bfs_distancias(mapa, inicio):
     return dist
 
 
-def costo_minimo_asignacion(costo):
+def asignar(costo):
     """Calcula el costo mínimo asignando un refugio distinto a cada robot."""
     n, m = len(costo), len(costo[0])
     u = [0] * (n + 1)
@@ -64,8 +64,12 @@ def costo_minimo_asignacion(costo):
     return -v[0]
 
 
-with open("input.txt") as f:
-    bloques = [b.strip().splitlines() for b in f.read().strip().split("\n\n") if b.strip()]
+with open("input.txt") as archivo:
+    bloques = [
+        bloque.strip().splitlines()
+        for bloque in archivo.read().strip().split("\n\n")
+        if bloque.strip()
+    ]
 
 producto = 1
 INF = 10**12
@@ -79,8 +83,7 @@ for idx, mapa in enumerate(bloques, 1):
         d = bfs_distancias(mapa, rob)
         matriz_costos.append([d.get(s, INF) for s in refugios])
 
-    min_pasos = costo_minimo_asignacion(matriz_costos)
-    print(f"Región {idx}: {min_pasos} pasos")
-    producto *= min_pasos
+    pasos = asignar(matriz_costos)
+    producto *= pasos
 
-print("Producto total:", producto)
+print(producto)
